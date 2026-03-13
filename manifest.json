@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Marketplace Vehicle Draft Helper (Personal)",
+  "description": "Personal-use helper for importing vehicle details and preparing Facebook Marketplace drafts. Final publish is always manual.",
+  "version": "1.0.0",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage",
+    "scripting",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://www.facebook.com/marketplace/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Marketplace Vehicle Draft Helper"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.facebook.com/marketplace/*"
+      ],
+      "js": [
+        "facebook.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

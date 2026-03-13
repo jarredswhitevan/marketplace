@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marketplace Vehicle Draft Helper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <section class="card header-card">
+        <h1>Marketplace Draft Helper</h1>
+        <p>Personal-use quick importer for vehicle listings.</p>
+      </section>
+
+      <section class="card">
+        <h2>Vehicle Import</h2>
+        <button id="importBtn" class="btn primary">Import Vehicle From Page</button>
+        <p id="importStatus" class="status">Status: waiting</p>
+      </section>
+
+      <section class="card">
+        <h2>Editable Fields</h2>
+        <label>
+          Title
+          <input id="title" type="text" placeholder="Vehicle title" />
+        </label>
+        <label>
+          Price
+          <input id="price" type="text" placeholder="Price" />
+        </label>
+        <label>
+          Mileage
+          <input id="mileage" type="text" placeholder="Mileage" />
+        </label>
+        <label>
+          Description
+          <textarea id="description" rows="7" placeholder="Generated description"></textarea>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Settings</h2>
+        <label>
+          Seller City
+          <input id="sellerCity" type="text" placeholder="Your city" />
+        </label>
+        <label>
+          Default CTA Style
+          <select id="ctaStyle">
+            <option value="availability">Ask to check availability</option>
+            <option value="appointment">Ask to set an appointment</option>
+            <option value="details">Ask for details first</option>
+          </select>
+        </label>
+        <label>
+          Preferred Tone
+          <select id="preferredTone">
+            <option value="friendly">Friendly</option>
+            <option value="professional">Professional</option>
+            <option value="casual">Casual</option>
+          </select>
+        </label>
+        <label>
+          Preferred Title Style
+          <select id="titleStyle">
+            <option value="clean">Clean</option>
+            <option value="low-miles">Low Miles Callout</option>
+            <option value="clean-car">Clean Car Callout</option>
+          </select>
+        </label>
+        <div class="checkbox-row">
+          <label><input id="includePaymentCTA" type="checkbox" /> Include payment CTA</label>
+          <label><input id="includeTradeCTA" type="checkbox" /> Include trade CTA</label>
+        </div>
+        <button id="saveSettingsBtn" class="btn">Save Settings</button>
+      </section>
+
+      <section class="card">
+        <h2>Action Buttons</h2>
+        <div class="button-grid">
+          <button id="copyTitleBtn" class="btn">Copy Title</button>
+          <button id="copyPriceBtn" class="btn">Copy Price</button>
+          <button id="copyDescriptionBtn" class="btn">Copy Description</button>
+          <button id="copyAllBtn" class="btn">Copy All</button>
+        </div>
+        <button id="openFacebookBtn" class="btn primary">Open Facebook Marketplace</button>
+      </section>
+
+      <section class="card">
+        <h2>Photos</h2>
+        <p id="photoCount">Photo count: 0</p>
+        <div id="thumbs" class="thumbs"></div>
+        <button id="refreshImagesBtn" class="btn">Refresh Images</button>
+      </section>
+
+      <section class="card">
+        <h2>Automation Status</h2>
+        <pre id="log" class="log"></pre>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
